@@ -7,53 +7,77 @@
   <script>
     MathJax = {
       tex: {
-        tags: 'ams'  // should be 'ams', 'none', or 'all'
+        tags: 'ams'
       }
     };
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 
   <style>
-    .flex {
-      display: flex;
+    .graph {
+      width: 500px;
+    }
+
+    .card-section {
+      border-right: 1px solid black;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+
+      & h3 {
+        grid-column: span 2;
+      }
+    }
+
+    .card-section h3 {
+      font-size: 24px;
     }
   </style>
 </head>
 
+<header>
+  <nav>
+    <a href="/">Home</a>
+  </nav>
+</header>
+
 <body>
-  <h1>Linear Systems Of Equations</h1>
-  <h2>Solution Types</h2>
-  <div class="flex">
-    <div>
-      <h3>Consistent Systems</h3>
-      <div class="flex">
-        <div>
+  <h1>Systems Of Equations: Algebra</h1>
+
+  <div class="card">
+    <h2>Solution Types</h2>
+
+    <div class="flex">
+
+      <div class="card-section">
+        <h3>Consistent Systems</h3>
+        <div class="graph">
           <h4>
             Unique Solution
           </h4>
           <svg id="graph-unique-solution" width="500" height="400"></svg>
         </div>
-        <div>
+
+        <div class="graph">
           <h4>
             Infinite Solutions
           </h4>
           <svg id="graph-infinite-solution" width="500" height="400"></svg>
         </div>
       </div>
-    </div>
 
-    <div>
-      <h3>Inconsistent Systems</h3>
-      <div class="flex">
-        <div>
-          <h4>
-            No Solutions
-          </h4>
-          <svg id="graph-no-solution" width="500" height="400"></svg>
+      <div>
+        <h3>Inconsistent Systems</h3>
+        <div class="flex">
+          <div class="graph">
+            <h4>
+              No Solutions
+            </h4>
+            <svg id="graph-no-solution" width="500" height="400"></svg>
+          </div>
         </div>
       </div>
-    </div>
 
+    </div>
   </div>
 
   <h2>Equation:</h2>
