@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <link rel="stylesheet" type="text/css" href="/public/global.css">
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script>
+    MathJax = {
+      tex: {
+        tags: 'ams'  // should be 'ams', 'none', or 'all'
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+
+  <style>
+    .flex {
+      display: flex;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Linear Systems Of Equations</h1>
+  <h2>Solution Types</h2>
+  <div class="flex">
+    <div>
+      <h3>Consistent Systems</h3>
+      <div class="flex">
+        <div>
+          <h4>
+            Unique Solution
+          </h4>
+          <svg id="graph-unique-solution" width="500" height="400"></svg>
+        </div>
+        <div>
+          <h4>
+            Infinite Solutions
+          </h4>
+          <svg id="graph-infinite-solution" width="500" height="400"></svg>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3>Inconsistent Systems</h3>
+      <div class="flex">
+        <div>
+          <h4>
+            No Solutions
+          </h4>
+          <svg id="graph-no-solution" width="500" height="400"></svg>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <h2>Equation:</h2>
+
+  \begin{equation}
+  E = mc^2
+  \end{equation}
+
+  <h2>Equation*:</h2>
+
+  \begin{equation*}
+  E = mc^2
+  \end{equation*}
+
+  <hr>
+
+  <h2>Brackets:</h2>
+
+  \[E = mc^2\]
+
+  <h2>Brackets tagged:</h2>
+
+  \[E = mc^2\tag{x}\]
+
+  <hr>
+
+  <h2>Split:</h2>
+
+  \begin{equation}
+  \begin{split}
+  a& =b+c-d\\
+  & \quad +e-f\\
+  & =g+h\\
+  & =i
+  \end{split}
+  \end{equation}
+
+  <hr>
+
+  <h2>Multline:</h2>
+
+  \begin{multline}
+  a+b+c+d+e+f+g\\
+  M+N+O+P+Q\\
+  R+S+T\\
+  u+v+w+x+y+z
+  \end{multline}
+
+  <h2>Multline*:</h2>
+
+  \begin{multline*}
+  a+b+c+d+e+f+g\\
+  M+N+O+P+Q\\
+  R+S+T\\
+  u+v+w+x+y+z
+  \end{multline*}
+
+  <hr>
+
+  <h2>Gather:</h2>
+
+  \begin{gather}
+  a_1=b_1+c_1\\
+  a_2=b_2+c_2-d_2+e_2
+  \end{gather}
+
+  <h2>Gather*:</h2>
+
+  \begin{gather*}
+  a_1=b_1+c_1\\
+  a_2=b_2+c_2-d_2+e_2
+  \end{gather*}
+
+  <hr>
+
+  <h2>Align:</h2>
+
+  \begin{align}
+  a_1& =b_1+c_1\\
+  a_2& =b_2+c_2-d_2+e_2
+  \end{align}
+
+  <h2>Align*:</h2>
+
+  \begin{align*}
+  a_1& =b_1+c_1\\
+  a_2& =b_2+c_2-d_2+e_2
+  \end{align*}
+
+  <h2>Align:</h2>
+
+  \begin{align}
+  a_{11}& =b_{11}& a_{12}& =b_{12}\\
+  a_{21}& =b_{21}& a_{22}& =b_{22}+c_{22}
+  \end{align}
+
+  <h2>Align with <code>\notag</code> and <code>\tag</code>:</h2>
+
+  \begin{align}
+  a_{11}& =b_{11}& a_{12}& =b_{12}\notag\\
+  a_{21}& =b_{21}& a_{22}& =b_{22}+c_{22} \tag{y}
+  \end{align}
+
+  <h2>Align* with <code>\tag</code>:</h2>
+
+  \begin{align*}
+  a_1& =b_1+c_1\tag{z}\\
+  a_2& =b_2+c_2-d_2+e_2
+  \end{align*}
+
+
+  <script>
+    const svg = d3.select("#graph-unique-solution"),
+      width = +svg.attr("width"),
+      height = +svg.attr("height"),
+      margin = {top: 20, right: 30, bottom: 30, left: 40};
+
+    const svg_infinite = d3.select("#graph-infinite-solution");
+    const svg_no_solution = d3.select("#graph-no-solution");
+
+    // Define scale for x and y axes
+    const x = d3.scaleLinear()
+      .domain([-10, 10])
+      .range([margin.left, width - margin.right]);
+
+    const y = d3.scaleLinear()
+      .domain([0, 10])
+      .range([height - margin.bottom, margin.top]);
+
+    // Generate data points forming y = x^2
+    const data = d3.range(-10, 10.1, 0.1).map(xVal => ({x: xVal, y: xVal * 2}));
+    const data_two = d3.range(-10, 10.1, 1).map(xVal => ({x: xVal, y: xVal + 4}));
+    const data_three = d3.range(-10, 10.1, 1).map(xVal => ({x: xVal, y: xVal + 6}));
+
+    // Define line generator
+    const line = d3.line()
+      .x(d => x(d.x))
+      .y(d => y(d.y));
+
+    // Add x-axis
+    svg.append("g")
+      .attr("transform", `translate(0,${height - margin.bottom})`)
+      .call(d3.axisBottom(x));
+
+    // Add y-axis
+    svg.append("g")
+      .attr("transform", `translate(${margin.left},0)`)
+      .call(d3.axisLeft(y));
+
+    svg_infinite.append("g")
+      .attr("transform", `translate(0,${height - margin.bottom})`)
+      .call(d3.axisBottom(x));
+
+    // Add y-axis
+    svg_infinite.append("g")
+      .attr("transform", `translate(${margin.left},0)`)
+      .call(d3.axisLeft(y));
+
+    svg_no_solution.append("g")
+      .attr("transform", `translate(0,${height - margin.bottom})`)
+      .call(d3.axisBottom(x));
+
+    // Add y-axis
+    svg_no_solution.append("g")
+      .attr("transform", `translate(${margin.left},0)`)
+      .call(d3.axisLeft(y));
+
+    // Add the line path
+    svg.append("path")
+      .datum(data)
+      .attr("fill", "none")
+      .attr("stroke", "steelblue")
+      .attr("stroke-width", 2)
+      .attr("d", line);
+
+    svg.append("path")
+      .datum(data_two)
+      .attr("fill", "none")
+      .attr("stroke", "tomato")
+      .attr("stroke-width", 2)
+      .attr("d", line);
+
+    svg_infinite.append("path")
+      .datum(data)
+      .attr("fill", "none")
+      .attr("stroke", "purple")
+      .attr("stroke-width", 2)
+      .attr("d", line);
+
+    svg_no_solution.append("path")
+      .datum(data_two)
+      .attr("fill", "none")
+      .attr("stroke", "steelblue")
+      .attr("stroke-width", 2)
+      .attr("d", line);
+
+    svg_no_solution.append("path")
+      .datum(data_three)
+      .attr("fill", "none")
+      .attr("stroke", "tomato")
+      .attr("stroke-width", 2)
+      .attr("d", line);
+  </script>
+</body>
+
+</html>
